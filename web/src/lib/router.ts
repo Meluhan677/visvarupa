@@ -31,7 +31,7 @@ export type Route =
   | { view: "notfound"; path: string };
 
 /** Production origin for links that leave the browser (Copy Link, share cards, MCP snippets). */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://visvarupa.vercel.app";
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, "") || "https://visvarupa.coshi.in";
 
 /** paths the router never handles: the server owns them (functions, shards, art, hashed bundles, llms.txt) */
 const SERVER_PATH = /^\/(?:api|data|assets|build)(?:\/|$)|^\/(?:llms\.txt|og\.jpg|favicon\.png|apple-touch-icon\.png|robots\.txt)$/;

@@ -21,7 +21,9 @@ Nine so far, and every connection names the Sanskrit verse it stands on.
 [![TypeScript](https://img.shields.io/badge/typescript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)](web/tsconfig.json)
 [![three.js](https://img.shields.io/badge/three.js-WebGL-000000?style=flat-square&logo=threedotjs&logoColor=white)](web/src/views/observatory)
 
-### [Open the live site →](https://visvarupa.vercel.app)
+### [Open the live site →](https://visvarupa.coshi.in)
+
+<sub>This fork hosts Viśvarūpa at <a href="https://visvarupa.coshi.in">visvarupa.coshi.in</a> (Netlify, see <code>netlify.toml</code>). The project is by Himanshu Mohanty and the Viśvarūpa contributors: <a href="https://github.com/HimanshuMohanty-Git24/visvarupa">HimanshuMohanty-Git24/visvarupa</a>. Code MIT, data CC BY 4.0.</sub>
 
 [Try it](#try-it-in-your-browser) · [User guide](#user-guide) · [Connect your AI](#connect-your-ai-mcp-server) · [Add a scripture](#open-renaissance-add-to-the-canon) · [Developer setup](#developer-setup) · [Architecture](#how-it-works)
 

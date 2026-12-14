@@ -52,3 +52,7 @@ desktop.ini
 *.log
 
 .vercel
+
+# --- Netlify hosting (visvarupa.coshi.in): CLI state and local deploy tools ---
+.netlify/
+.tools/

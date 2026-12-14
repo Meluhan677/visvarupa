@@ -39,7 +39,7 @@ export function pageOf(r: Route): { route: string; path: string } {
 }
 
 export function SiteAnalytics({ route }: { route: Route }) {
-  if (!import.meta.env.PROD) return null;
+  if (!import.meta.env.PROD || import.meta.env.VITE_VERCEL_ANALYTICS !== "1") return null;
   const p = pageOf(route);
   return <Analytics route={p.route} path={p.path} />;
 }

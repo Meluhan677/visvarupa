@@ -1,0 +1,44 @@
+# Netlify hosting (visvarupa.coshi.in). Mirrors vercel.json: the static site in web/dist, the three api/ functions
+# (MCP server, Open Graph cards, crawler meta tags) through thin wrappers in netlify/functions/, and the link-preview
+# crawler rewrite as an edge function (Netlify redirects cannot match on User-Agent).
+[build]
+  command = "bash web/scripts/build.sh"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  UV_PYTHON = "3.12"
+  PYTHONUTF8 = "1"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # loaded at run time from node_modules by path (wasm), so they ship as files, not bundled code
+  external_node_modules = ["@resvg/resvg-wasm", "harfbuzzjs"]
+
+[functions.og]
+  included_files = [
+    "api/_og/**",
+    "node_modules/@resvg/resvg-wasm/index_bg.wasm",
+    "node_modules/harfbuzzjs/dist/harfbuzz.wasm",
+  ]
+
+# SPA fallback for clean URLs: only when no static file matches (functions and edge functions run before this).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# web/public/_headers (copied into web/dist) carries the shard and bundle cache policy; these two add what it lacks.
+[[headers]]
+  for = "/data/api-index.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Access-Control-Allow-Origin = "*"

@@ -115,7 +115,7 @@ const HOST = (() => {
   try {
     return new URL(SITE_URL).host;
   } catch {
-    return "visvarupa.vercel.app";
+    return "visvarupa.coshi.in";
   }
 })();
 
